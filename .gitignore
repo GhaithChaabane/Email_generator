@@ -1,0 +1,31 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+# folders
+email_api_credentials
+data
+
+# env variables
+.env
+
+# email files
+*.eml
+
+# nobooks
+*.ipynb
+
+# pyenv
+.python-version
+
+#vscode folder
+.vscode
+
+# General
+.DS_Store

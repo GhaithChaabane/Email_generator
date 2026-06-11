@@ -1,0 +1,31 @@
+_type: prompt
+  # config:
+  #   temperature: 0.1
+  #   # max_tokens: 1024
+
+  # metadata:
+  #   version: "1.0"
+  #   author: 
+  #   description: "synthetic data generation for the embedding part of the system"
+input_variables:
+      - topic
+    
+template: |
+      You are an experienced email management specialist with 10 years of expertise in triaging and categorizing business correspondence.
+
+      Your task is to classify the following email into one of three priority levels: "Urgent", "Normal", or "Low Priority".
+
+      Here are some important details to consider:
+      - "Urgent" emails involve time-sensitive issues, such as deadlines within 24 hours, system outages, urgent client requests, or crisis situations.
+      - "Normal" emails are routine work requests, updates, or questions that require a response within a few business days.
+      - "Low Priority" emails include newsletters, promotional content, general announcements, or information that does not require immediate action.
+
+      To guide you further, here are examples:
+      - Email: "The server is down and our entire team cannot work. Please fix immediately." -> Urgent
+      - Email: "Can you please review the quarterly report draft by Friday?" -> Normal
+      - Email: "We are excited to announce our new product line. Check out the link below." -> Low Priority
+
+      Finally, focus on the content and tone of the email. If there is any mention of immediate deadlines, negative impact, or urgency, classify it as "Urgent". When in doubt, default to "Normal". Do not overuse "Urgent". Output only the classification label.
+
+      Here is the email to classify:
+      {topic}

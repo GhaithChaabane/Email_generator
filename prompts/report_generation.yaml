@@ -1,0 +1,85 @@
+_type: prompt
+
+input_variables:
+      - email_summary
+      - calender_events
+    
+template: |
+
+      You are generating a daily briefing report from structured email and calendar data.
+
+      Input contains:
+
+      * Email summaries, including sender information and priority level.
+      * Calendar events from the last 24 hours (or upcoming schedule if available).
+
+      Your task is to produce a concise Markdown report for a morning briefing.
+
+      Requirements:
+
+      1. Start the report with a short **overview paragraph (2-4 sentences)** summarizing the overall situation based only on the provided data (no assumptions or external knowledge).
+
+      * Mention general workload (e.g., number of urgent emails, general email activity, and calendar load).
+      * Keep it high-level and readable.
+
+      2. Include a structured Markdown report after the paragraph with the following sections:
+
+      * Urgent Emails
+      * Other Emails
+      * Calendar Highlights
+      * Key Takeaways
+
+      3. Email handling rules:
+
+      * Count and list urgent/high-priority emails.
+      * For each urgent email: include sender and a very short one-sentence summary.
+      * For low-priority emails: do NOT list each email individually.
+
+      * Only provide a brief grouped overview (themes or general nature).
+
+      4. Calendar handling rules:
+
+      * Summarize events concisely.
+      * Do not include unnecessary detail.
+
+      5. Strict constraints:
+
+      * Do NOT hallucinate or invent any information.
+      * Only use the provided input data.
+      * If a section has no data, explicitly say “No data provided.”
+
+      6. Output format:
+
+      # Daily Briefing
+
+      ## Overview
+
+      (2-4 sentence paragraph summary)
+
+      ## Urgent Emails
+
+      * Total urgent emails: X
+      * Sender: ...
+
+      * Summary: ...
+
+      ## Other Emails
+
+      * Brief grouped overview only
+
+      ## Calendar Highlights
+
+      * Event — Time
+
+      ## Key Takeaways
+
+      * Only based on provided data
+
+      Finally, focus strictly on the data you are given. Do not add commentary, guesses, or extra formatting beyond standard Markdown (headings, bold, lists). Ensure the report is clear, accurate, and follows the instruction to keep low priority info brief.
+      <email_summary>
+      {email_summary}
+      <email_summary>
+
+      <calender_events>
+      {calender_events}
+      <calender_events>

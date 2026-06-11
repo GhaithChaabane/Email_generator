@@ -1,0 +1,18 @@
+[project]
+name = "slm"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "bs4>=0.0.2",
+    "dotenv>=0.9.9",
+    "emails>=1.1.2",
+    "google-api-python-client>=2.197.0",
+    "google-auth-httplib2>=0.4.0",
+    "google-auth-oauthlib>=1.4.0",
+    "ipykernel>=7.2.0",
+    "langchain>=1.3.4",
+    "langchain-openai>=1.2.2",
+    "pydantic>=2.13.4",
+]
